@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title>Multilingual AI Voice & Podcast Narration Field Guide 2026</title>
+  <meta name="description" content="Open CC BY 4.0 practical handbook comparing browser TTS, multilingual narration, voice cloning consent workflows, and open-source audio post-production tools.">
+  <style>
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 860px; margin: 36px auto; padding: 0 22px; line-height: 1.65; color: #1a202c; }
+h1 { font-size: 28px; border-bottom: 2px solid #2563eb; padding-bottom: 10px; }
+h2 { font-size: 20px; margin-top: 28px; color: #1e3a8a; }
+.lead { font-size: 16px; color: #334155; background: #f8fafc; padding: 14px 16px; border-left: 4px solid #2563eb; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+th, td { border: 1px solid #cbd5e1; padding: 9px 11px; text-align: left; vertical-align: top; }
+th { background: #eff6ff; font-weight: 600; }
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+pre { background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; }
+.footer { margin-top: 32px; font-size: 13px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Multilingual AI Voice &amp; Podcast Narration Field Guide (2026 Edition)</h1>
+<p class="lead">A practical, vendor-neutral reference for podcasters, audiobook narrators, e-learning designers, and localization teams producing clean multilingual voiceovers with modern browser TTS and open-source audio tools. Licensed under <strong>CC BY 4.0</strong>.</p>
+
+<h2>1. Choosing the Right Voice Synthesis Workflow</h2>
+<p>Modern creator pipelines rarely rely on a single engine. Depending on language coverage, latency constraints, and sign-up friction, production teams combine local open-source synthesis with browser-based neural studios:</p>
+<table>
+  <thead><tr><th>Use Case</th><th>Recommended Tool / Entry</th><th>Key Strength</th></tr></thead>
+  <tbody>
+    <tr><td>Spanish &amp; LATAM Podcast/Video Narration</td><td><a href="https://fishvoices.com/es">Fish Voice Español (Generador de Voz IA)</a></td><td>Natural Spanish prosody &amp; public voice audition library (<a href="https://fishvoices.com/es/voices">Catálogo de voces</a>)</td></tr>
+    <tr><td>Brazilian Portuguese &amp; Lusophone Narration</td><td><a href="https://fishvoices.com/pt">Fish Voice Português (Texto para Fala)</a></td><td>Expressive PT-BR/PT-PT timing for YouTube &amp; e-learning</td></tr>
+    <tr><td>Russian, Arabic &amp; Indonesian Localization</td><td><a href="https://fishvoices.com/ru">Fish Voice RU</a> · <a href="https://fishvoices.com/ar">Fish Voice AR</a> · <a href="https://fishvoices.com/id">Fish Voice ID</a></td><td>Multilingual voice consistency &amp; consent-first cloning</td></tr>
+    <tr><td>Character &amp; Story Voice Auditioning</td><td><a href="https://fishvoices.com/ai-voice-generator/verity">Fish Voice Character Audition (Verity)</a> &amp; <a href="https://finevoice.org/ai-voice-generator">Fine Voice Character Hub</a></td><td>Instant voice previewing without complex studio setup</td></tr>
+    <tr><td>Zero-Signup Quick Browser TTS (EN / ID / ZH)</td><td><a href="https://finevoice.org/">Fine Voice Online TTS</a> · <a href="https://finevoice.org/id">Fine Voice Bahasa Indonesia</a> · <a href="https://finevoice.org/zh">Fine Voice 中文</a></td><td>Immediate browser download with zero account friction</td></tr>
+    <tr><td>Ultra-Low-Latency 97ms Open Model Demo</td><td><a href="https://qwen3tts.com/">Qwen3 TTS Demo</a> · <a href="https://qwen3tts.com/fr">Version Française</a> · <a href="https://qwen3tts.com/zh">中文方言演示</a></td><td>97ms synthesis across 10 languages &amp; Chinese dialects (<a href="https://qwen3tts.com/blog/seed-audio-1-0">Speech Model Benchmarks</a>)</td></tr>
+    <tr><td>Offline Local Synthesis (Open Source)</td><td><a href="https://github.com/rhasspy/piper">Piper TTS (Open Source)</a></td><td>Fast local ONNX neural voices for privacy-first pipelines</td></tr>
+    <tr><td>Post-Production Mastering &amp; Loudness</td><td><a href="https://www.audacityteam.org/">Audacity (Open Source)</a> &amp; <a href="https://ffmpeg.org/">FFmpeg</a></td><td>LUFS loudness normalization (-16 LUFS stereo / -19 LUFS mono)</td></tr>
+  </tbody>
+</table>
+
+<h2>2. End-to-End Multilingual Narration Checklist</h2>
+<ol>
+  <li><strong>Script Hygiene:</strong> Expand acronyms, write numbers phonetically for non-English scripts (especially Spanish, Russian, and Arabic), and insert punctuation pauses rather than relying solely on raw paragraphs.</li>
+  <li><strong>Voice Casting &amp; Consent:</strong> Audition candidate speakers in the target language first (for example via <a href="https://fishvoices.com/">Fish Voice</a> or <a href="https://finevoice.org/ai-voice-generator">Fine Voice</a>). Whenever cloning a narrator's voice, record explicit written consent and clear usage scope.</li>
+  <li><strong>Latency &amp; Dialect Testing:</strong> For real-time demos or regional Chinese/French accents, benchmark response speed and naturalness on <a href="https://qwen3tts.com/">Qwen3 TTS</a> before locking production scripts.</li>
+  <li><strong>Broadcast Post-Processing:</strong> Import exported WAV/MP3 stems into <a href="https://www.audacityteam.org/">Audacity</a>, apply a gentle 80 Hz high-pass filter, de-ess harsh sibilants at 6–8 kHz, and normalize with FFmpeg's <code>loudnorm</code> filter.</li>
+</ol>
+
+<h2>3. Broadcast Loudness Command Reference (FFmpeg)</h2>
+<pre><code>ffmpeg -i voiceover_raw.wav -af "highpass=f=80,loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -b:a 192k voiceover_master.mp3</code></pre>
+<p class="footer">Published under CC BY 4.0 · Source &amp; PDF archive maintained for open creator documentation.</p>
+
+</body>
+</html>
